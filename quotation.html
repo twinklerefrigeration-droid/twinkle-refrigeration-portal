@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twinkle Refrigeration | Quotation Maker</title>
+<style>
+:root{--ink:#17212b;--muted:#647381;--line:#dce3e8;--blue:#123e5a;--teal:#0d776e;--bg:#f3f6f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(110deg,#102f45,#176078);color:white;padding:22px max(20px,calc((100% - 1180px)/2));}
+header h1{margin:0;font-size:24px;letter-spacing:.2px}header p{margin:4px 0 0;color:#d8e7ee}
+main{max-width:1180px;margin:22px auto;padding:0 16px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button,.filebtn{border:0;border-radius:7px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer}
+button.secondary{background:#e5edf1;color:#19394b}button.green{background:var(--teal)}button.danger{background:#a83d3d}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #1a344008}
+.panel h2{font-size:16px;margin:0 0 13px;color:var(--blue)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:4px}input,select,textarea{width:100%;border:1px solid #cbd6dd;border-radius:6px;padding:9px;background:#fff;color:var(--ink);font:inherit}
+textarea{min-height:72px;resize:vertical}.wide{grid-column:1/-1}
+table{width:100%;border-collapse:collapse}th{background:#edf3f6;color:#29475a;text-align:left;font-size:12px;padding:9px;border-bottom:1px solid var(--line)}
+td{padding:6px;border-bottom:1px solid #edf0f2}td input{padding:7px;min-width:58px}.num{text-align:right;white-space:nowrap}.itemname{min-width:180px}
+.summary{margin-left:auto;width:min(100%,390px)}.summary td{padding:7px}.summary input{max-width:145px;text-align:right}
+.small{font-size:12px;color:var(--muted)}.saved-list{display:grid;gap:8px}.saved-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);border-radius:7px}
+.saved-row strong{display:block}.saved-row span{font-size:12px;color:var(--muted)}
+.hidden{display:none!important}.notice{background:#fff8e6;border:1px solid #f1dfaa;padding:10px;border-radius:7px;color:#6c5317;margin-bottom:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.wide{grid-column:auto}main{padding:0 10px}.tablewrap{overflow-x:auto}table.items{min-width:760px}}
+@media print{body{background:#fff;font-size:11px}header{background:#fff;color:#111;padding:0 0 12px;border-bottom:2px solid #123e5a}header p{color:#444}main{margin:0;padding:0;max-width:none}.toolbar,.no-print,.saved-panel{display:none!important}.panel{box-shadow:none;border:0;padding:8px 0;margin:0}.grid{gap:10px}.panel h2{margin-bottom:6px}input,select,textarea{border:0;padding:2px;background:transparent;appearance:none}textarea{min-height:35px}th{background:#e9eef1!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.summary{width:320px}.itemname{min-width:0}}
+</style></head>
+<body>
+<header><h1>TWINKLE REFRIGERATION</h1><p>Quotation Maker · Appliance & Refrigeration Spare Parts</p></header>
+<main>
+<div class="notice no-print">Enter your business details and GSTIN in the settings below before issuing your first quotation. Quotations are saved in this browser on this device.</div>
+<div class="toolbar no-print">
+<button class="green" onclick="newQuote()">+ New quotation</button><button onclick="saveQuote()">Save quotation</button><button onclick="window.print()">Export / Print PDF</button><button class="secondary" onclick="exportQuoteCSV()">Export items to CSV</button><button class="secondary" onclick="document.getElementById('catalogFile').click()">Import catalogue CSV</button><input id="catalogFile" class="hidden" type="file" accept=".csv" onchange="importCatalog(event)">
+<button class="secondary" onclick="showSaved()">Saved quotations</button>
+</div>
+<section class="panel">
+<h2>Business details <span class="small">(edit these placeholders)</span></h2>
+<div class="fields">
+<div><label>Business name</label><input id="biz" value="Twinkle Refrigeration"></div>
+<div><label>Phone</label><input id="phone" placeholder="Enter business phone"></div>
+<div><label>Address</label><input id="address" placeholder="Enter business address"></div>
+<div><label>GSTIN</label><input id="gstin" placeholder="Enter GSTIN"></div>
+</div></section>
+<section class="panel">
+<h2>Quotation & customer details</h2>
+<div class="fields">
+<div><label>Quotation number</label><input id="qno"></div>
+<div><label>Quotation date</label><input id="qdate" type="date"></div>
+<div><label>Valid until</label><input id="valid" type="date"></div>
+<div><label>Place of supply / State</label><input id="place" placeholder="e.g. Karnataka"></div>
+<div><label>Customer name</label><input id="customer" placeholder="Customer / company name"></div>
+<div><label>Customer phone</label><input id="custphone" placeholder="Mobile number"></div>
+<div class="wide"><label>Customer address</label><textarea id="custaddress" placeholder="Billing address"></textarea></div>
+<div><label>Customer GSTIN (if applicable)</label><input id="custgstin"></div>
+<div><label>GST type</label><select id="taxtype" onchange="render()"><option value="intra">CGST + SGST (within state)</option><option value="inter">IGST (inter-state)</option><option value="none">No GST</option></select></div>
+</div></section>
+<section class="panel">
+<h2>Items / spare parts</h2>
+<div class="small no-print" style="margin-bottom:8px">Choose a saved catalogue item or type a one-off item. Add products to the catalogue for reuse.</div>
+<div class="tablewrap"><table class="items"><thead><tr><th style="width:32%">Product / description</th><th>HSN</th><th>Qty</th><th>Unit</th><th>Rate (₹)</th><th>GST %</th><th class="num">Amount (₹)</th><th class="no-print">Action</th></tr></thead><tbody id="items"></tbody></table></div>
+<div class="toolbar no-print" style="margin-top:10px"><button class="secondary" onclick="addItem()">+ Add item</button><button class="secondary" onclick="addToCatalog()">Save entered items to catalogue</button><button class="secondary" onclick="manageCatalog()">Manage catalogue</button></div>
+</section>
+<section class="panel">
+<h2>Charges & total</h2>
+<div class="fields">
+<div><label>Discount (₹)</label><input id="discount" type="number" min="0" step=".01" value="0" oninput="render()"></div>
+<div><label>Freight / transportation (₹, before tax)</label><input id="freight" type="number" min="0" step=".01" value="0" oninput="render()"></div>
+<div><label>Other charges (₹, before tax)</label><input id="other" type="number" min="0" step=".01" value="0" oninput="render()"></div>
+<div><label>Round off (₹, can be negative)</label><input id="roundoff" type="number" step=".01" value="0" oninput="render()"></div>
+</div>
+<table class="summary" style="margin-top:14px">
+<tr><td>Items subtotal</td><td class="num" id="subtotal">₹0.00</td></tr>
+<tr><td>Discount</td><td class="num" id="discountOut">₹0.00</td></tr>
+<tr><td>Taxable value incl. charges</td><td class="num" id="taxable">₹0.00</td></tr>
+<tr id="cgstRow"><td>CGST</td><td class="num" id="cgst">₹0.00</td></tr>
+<tr id="sgstRow"><td>SGST</td><td class="num" id="sgst">₹0.00</td></tr>
+<tr id="igstRow"><td>IGST</td><td class="num" id="igst">₹0.00</td></tr>
+<tr><td>Round off</td><td class="num" id="roundOut">₹0.00</td></tr>
+<tr style="font-weight:700;font-size:16px;border-top:2px solid #123e5a"><td>Grand total</td><td class="num" id="grand">₹0.00</td></tr>
+</table></section>
+<section class="panel">
+<h2>Payment terms & notes</h2>
+<div class="fields">
+<div><label>Payment terms</label><textarea id="terms">100% payment against order / before dispatch, unless otherwise agreed.</textarea></div>
+<div><label>Notes / delivery details</label><textarea id="notes" placeholder="Availability, delivery timeline, warranty or other notes"></textarea></div>
+<div class="wide"><label>Terms & conditions</label><textarea id="conditions">1. Prices are subject to the validity stated above.\n2. Goods once sold will be subject to the applicable return policy.\n3. Any applicable freight / delivery charges are shown separately.\n4. GST will be charged as indicated in this quotation.</textarea></div>
+</div></section>
+<section id="savedPanel" class="panel saved-panel hidden"><h2>Saved quotations</h2><div id="savedList" class="saved-list"></div></section>
+<section id="catalogPanel" class="panel no-print hidden"><h2>Product catalogue</h2><div id="catalogList"></div><p class="small">Catalogue is stored locally in this browser. CSV import columns: name,hsn,unit,rate,gst.</p></section>
+<p class="small">Computer-generated quotation. Please verify item descriptions, HSN codes, GST rates, customer details and tax treatment before issuing.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id), money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+let rows=[], catalog=JSON.parse(localStorage.getItem('twinkle_catalog')||'[]'), currentId=null;
+function dateISO(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function nextNo(){let n=Number(localStorage.getItem('twinkle_seq')||0)+1;localStorage.setItem('twinkle_seq',n);return 'TR-'+dateISO().replaceAll('-','')+'-'+String(n).padStart(3,'0')}
+function newQuote(){currentId=null;$('qno').value=nextNo();$('qdate').value=dateISO();$('valid').value=dateISO(new Date(Date.now()+15*86400000));['customer','custphone','custaddress','custgstin','place','notes'].forEach(x=>$(x).value='');$('discount').value=0;$('freight').value=0;$('other').value=0;$('roundoff').value=0;rows=[blank()];$('savedPanel').classList.add('hidden');render()}
+function blank(){return {name:'',hsn:'',qty:1,unit:'Nos',rate:0,gst:18}}
+function addItem(){rows.push(blank());render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+$('items').innerHTML=rows.map((r,i)=>`<tr><td><input class="itemname" list="catalogNames" value="${esc(r.name)}" onchange="pickName(${i},this.value)" oninput="setv(${i},'name',this.value)" placeholder="Product name"><datalist id="catalogNames">${catalog.map(c=>`<option value="${esc(c.name)}">`).join('')}</datalist></td><td><input value="${esc(r.hsn)}" onchange="setv(${i},'hsn',this.value)"></td><td><input type="number" min="0" step=".01" value="${r.qty}" onchange="setv(${i},'qty',this.value)"></td><td><input value="${esc(r.unit)}" onchange="setv(${i},'unit',this.value)"></td><td><input type="number" min="0" step=".01" value="${r.rate}" onchange="setv(${i},'rate',this.value)"></td><td><input type="number" min="0" max="100" step=".01" value="${r.gst}" onchange="setv(${i},'gst',this.value)"></td><td class="num">${money(r.qty*r.rate)}</td><td class="no-print"><button class="danger" style="padding:6px 9px" onclick="rows.splice(${i},1);if(!rows.length)rows=[blank()];render()">×</button></td></tr>`).join('');
+let sub=rows.reduce((a,r)=>a+(+r.qty||0)*(+r.rate||0),0), disc=Math.max(0,+$('discount').value||0), charges=(+$('freight').value||0)+(+$('other').value||0), taxable=Math.max(0,sub-disc+charges);
+let tax=0;rows.forEach(r=>tax+=(+r.qty||0)*(+r.rate||0)*(+r.gst||0)/100);let ratio=sub?Math.max(0,sub-disc)/sub:0;tax=tax*ratio;let chargeTax=(charges)*(rows.length?(rows[0].gst||0)/100:0);tax+=chargeTax;
+let mode=$('taxtype').value, cg=mode==='intra'?tax/2:0, sg=mode==='intra'?tax/2:0, ig=mode==='inter'?tax:0, total=taxable+tax+(+$('roundoff').value||0);
+$('subtotal').textContent=money(sub);$('discountOut').textContent=money(disc);$('taxable').textContent=money(taxable);$('cgst').textContent=money(cg);$('sgst').textContent=money(sg);$('igst').textContent=money(ig);$('roundOut').textContent=money(+$('roundoff').value||0);$('grand').textContent=money(total);
+$('cgstRow').classList.toggle('hidden',mode!=='intra');$('sgstRow').classList.toggle('hidden',mode!=='intra');$('igstRow').classList.toggle('hidden',mode!=='inter');
+}
+function setv(i,k,v){rows[i][k]=['qty','rate','gst'].includes(k)?(+v||0):v;render()}
+function pickName(i,n){let c=catalog.find(x=>x.name.toLowerCase()===n.toLowerCase());if(c)rows[i]={...rows[i],...c}}
+function addToCatalog(){let added=0;rows.forEach(r=>{if(r.name.trim()&&!catalog.some(c=>c.name.toLowerCase()===r.name.toLowerCase())){catalog.push({...r});added++}});saveCatalog();alert(added+' item(s) added to catalogue.')}
+function saveCatalog(){localStorage.setItem('twinkle_catalog',JSON.stringify(catalog))}
+function manageCatalog(){$('catalogPanel').classList.toggle('hidden');$('catalogList').innerHTML=catalog.length?catalog.map((c,i)=>`<div class="saved-row"><div><strong>${esc(c.name)}</strong><span>HSN ${esc(c.hsn)} · ${esc(c.unit)} · ${money(c.rate)} · GST ${c.gst}%</span></div><button class="danger" onclick="catalog.splice(${i},1);saveCatalog();manageCatalog();manageCatalog()">Delete</button></div>`).join(''):'No catalogue items yet.'}
+function snapshot(){return {id:currentId||String(Date.now()),biz:$('biz').value,phone:$('phone').value,address:$('address').value,gstin:$('gstin').value,qno:$('qno').value,qdate:$('qdate').value,valid:$('valid').value,place:$('place').value,customer:$('customer').value,custphone:$('custphone').value,custaddress:$('custaddress').value,custgstin:$('custgstin').value,taxtype:$('taxtype').value,rows,discount:$('discount').value,freight:$('freight').value,other:$('other').value,roundoff:$('roundoff').value,terms:$('terms').value,notes:$('notes').value,conditions:$('conditions').value}}
+function saveQuote(){if(!$('customer').value.trim()){alert('Enter the customer name before saving.');return}let q=snapshot(),all=JSON.parse(localStorage.getItem('twinkle_quotes')||'[]'),idx=all.findIndex(x=>x.id===q.id);if(idx>=0)all[idx]=q;else all.unshift(q);localStorage.setItem('twinkle_quotes',JSON.stringify(all));currentId=q.id;alert('Quotation saved in this browser.')}
+function showSaved(){let all=JSON.parse(localStorage.getItem('twinkle_quotes')||'[]');$('savedPanel').classList.remove('hidden');$('savedList').innerHTML=all.length?all.map(q=>`<div class="saved-row"><div><strong>${esc(q.qno)} · ${esc(q.customer)}</strong><span>${esc(q.qdate)} · ${q.rows.length} item(s)</span></div><div><button class="secondary" onclick="loadQuote('${q.id}')">Open</button> <button class="danger" onclick="deleteQuote('${q.id}')">Delete</button></div></div>`).join(''):'No saved quotations.'}
+function loadQuote(id){let q=JSON.parse(localStorage.getItem('twinkle_quotes')||'[]').find(x=>x.id===id);if(!q)return;currentId=q.id;Object.keys(q).forEach(k=>{if(k==='rows')rows=q.rows;else if($(k))$(k).value=q[k]});render();window.scrollTo({top:0,behavior:'smooth'})}
+function deleteQuote(id){if(confirm('Delete this saved quotation?')){let a=JSON.parse(localStorage.getItem('twinkle_quotes')||'[]').filter(q=>q.id!==id);localStorage.setItem('twinkle_quotes',JSON.stringify(a));showSaved()}}
+function exportQuoteCSV(){let q=snapshot(),lines=[['Quotation',q.qno],['Customer',q.customer],[],['Product','HSN','Quantity','Unit','Rate','GST %','Amount'],...q.rows.map(r=>[r.name,r.hsn,r.qty,r.unit,r.rate,r.gst,r.qty*r.rate])];let csv=lines.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n');download(csv,(q.qno||'quotation')+'.csv','text/csv')}
+function importCatalog(e){let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{let lines=rd.result.split(/\r?\n/).filter(Boolean);let head=lines.shift().split(',').map(x=>x.trim().toLowerCase());lines.forEach(line=>{let vals=line.split(',').map(x=>x.trim()),o={};head.forEach((h,i)=>o[h]=vals[i]);if(o.name)catalog.push({name:o.name,hsn:o.hsn||'',unit:o.unit||'Nos',rate:+o.rate||0,gst:+o.gst||18})});saveCatalog();alert('Catalogue imported.');};rd.readAsText(f);e.target.value=''}
+function download(data,name,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+newQuote();
+</script></body></html>

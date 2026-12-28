@@ -6,8 +6,7 @@
 <style>
 :root{--ink:#17212b;--muted:#647381;--line:#dce3e8;--blue:#123e5a;--teal:#0d776e;--bg:#f3f6f8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 Arial,sans-serif;color:var(--ink)}
-header{background:linear-gradient(110deg,#102f45,#176078);color:white;padding:16px max(20px,calc((100% - 1180px)/2));display:flex;align-items:center;gap:18px}
-.brand-logo{width:88px;height:88px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;flex:0 0 auto}
+header{background:linear-gradient(110deg,#102f45,#176078);color:white;padding:22px max(20px,calc((100% - 1180px)/2));}
 header h1{margin:0;font-size:24px;letter-spacing:.2px}header p{margin:4px 0 0;color:#d8e7ee}
 main{max-width:1180px;margin:22px auto;padding:0 16px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 button,.filebtn{border:0;border-radius:7px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer}
@@ -22,11 +21,11 @@ td{padding:6px;border-bottom:1px solid #edf0f2}td input{padding:7px;min-width:58
 .small{font-size:12px;color:var(--muted)}.saved-list{display:grid;gap:8px}.saved-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);border-radius:7px}
 .saved-row strong{display:block}.saved-row span{font-size:12px;color:var(--muted)}
 .hidden{display:none!important}.notice{background:#fff8e6;border:1px solid #f1dfaa;padding:10px;border-radius:7px;color:#6c5317;margin-bottom:14px}
-@media(max-width:760px){header{padding:12px 14px;gap:12px}.brand-logo{width:64px;height:64px}header h1{font-size:20px}.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.wide{grid-column:auto}main{padding:0 10px}.tablewrap{overflow-x:auto}table.items{min-width:760px}}
-@media print{body{background:#fff;font-size:11px}header{background:#fff;color:#111;padding:0 0 12px;border-bottom:2px solid #123e5a;display:flex;align-items:center}.brand-logo{width:72px;height:72px;background:#fff;padding:0} header p{color:#444}main{margin:0;padding:0;max-width:none}.toolbar,.no-print,.saved-panel{display:none!important}.panel{box-shadow:none;border:0;padding:8px 0;margin:0}.grid{gap:10px}.panel h2{margin-bottom:6px}input,select,textarea{border:0;padding:2px;background:transparent;appearance:none}textarea{min-height:35px}th{background:#e9eef1!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.summary{width:320px}.itemname{min-width:0}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.wide{grid-column:auto}main{padding:0 10px}.tablewrap{overflow-x:auto}table.items{min-width:700px}}
+@media print{body{background:#fff;font-size:11px}header{background:#fff;color:#111;padding:0 0 12px;border-bottom:2px solid #123e5a}header p{color:#444}main{margin:0;padding:0;max-width:none}.toolbar,.no-print,.saved-panel{display:none!important}.panel{box-shadow:none;border:0;padding:8px 0;margin:0}.grid{gap:10px}.panel h2{margin-bottom:6px}input,select,textarea{border:0;padding:2px;background:transparent;appearance:none}textarea{min-height:35px}th{background:#e9eef1!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.summary{width:320px}.itemname{min-width:0}}
 </style></head>
 <body>
-<header><img class="brand-logo" src="twinkle-logo.webp" alt="Twinkle Refrigeration logo"><div><h1>TWINKLE REFRIGERATION</h1><p>Quotation Maker · Appliance & Refrigeration Spare Parts</p></div></header>
+<header style="display:flex;align-items:center;gap:22px"><img src="twinkle-logo.webp" alt="Twinkle Refrigeration Logo" style="width:125px;height:125px;object-fit:contain;background:#fff;border-radius:10px;padding:6px"><div><h1>TWINKLE REFRIGERATION</h1><p>Quotation Maker · Appliance & Refrigeration Spare Parts</p></div></header>
 <main>
 <div class="notice no-print">Enter your business details and GSTIN in the settings below before issuing your first quotation. Quotations are saved in this browser on this device.</div>
 <div class="toolbar no-print">
@@ -91,7 +90,7 @@ td{padding:6px;border-bottom:1px solid #edf0f2}td input{padding:7px;min-width:58
 </main>
 <script>
 const $=id=>document.getElementById(id), money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
-let rows=[], catalog=JSON.parse(localStorage.getItem('twinkle_catalog')||'[]').map(({hsn,...item})=>item), currentId=null;
+let rows=[], catalog=JSON.parse(localStorage.getItem('twinkle_catalog')||'[]'), currentId=null;
 function dateISO(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function nextNo(){let n=Number(localStorage.getItem('twinkle_seq')||0)+1;localStorage.setItem('twinkle_seq',n);return 'TR-'+dateISO().replaceAll('-','')+'-'+String(n).padStart(3,'0')}
 function newQuote(){currentId=null;$('qno').value=nextNo();$('qdate').value=dateISO();$('valid').value=dateISO(new Date(Date.now()+15*86400000));['customer','custphone','custaddress','custgstin','place','notes'].forEach(x=>$(x).value='');$('discount').value=0;$('freight').value=0;$('other').value=0;$('roundoff').value=0;rows=[blank()];$('savedPanel').classList.add('hidden');render()}

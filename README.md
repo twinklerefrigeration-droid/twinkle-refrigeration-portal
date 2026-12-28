@@ -1,22 +1,20 @@
-# Twinkle Refrigeration Free Quotation Portal
+# Twinkle Refrigeration Quotation Portal
 
-## Included
-- `index.html`: portal home page with Make New Quote and Previous Quotes.
-- `quotation.html`: quotation builder with product catalogue, GST calculations, saved quotations in browser storage, and print-to-PDF.
+Files in this folder:
+- `index.html` - portal homepage
+- `quotation.html` - quotation maker
+- `twinkle-logo.webp` - supplied Twinkle Refrigeration logo used on the portal and quotation/PDF
 
-## Free hosting
-This is a static website and can be hosted on a free static-site plan (for example, Render Static Sites).
+## Deploy / update on Render
+1. Upload all four files to the root of the GitHub repository `twinkle-refrigeration-portal`.
+2. Keep the files at the repository root (not inside another folder).
+3. Commit the changes to the `main` branch.
+4. Render should automatically redeploy the connected Static Site. If it does not, open the service in Render and choose Manual Deploy > Deploy latest commit.
 
-1. Create a GitHub repository and upload the two HTML files to its root.
-2. In Render, choose **New + → Static Site** and connect that GitHub repository.
-3. Use the repository's main branch.
-4. Leave Build Command blank.
-5. Set Publish Directory to `.` (dot).
-6. Deploy. Render will provide a public `*.onrender.com` URL.
+No build command is required. Publish directory: `.`
 
-## Important limitations
-- The quotation builder saves records and catalogue data in the current browser/device using local storage.
-- PDF export uses the browser's Print dialog: choose **Save as PDF**.
-- The Previous Quotes card currently explains the local-storage limitation. To get a shared register across devices/users, connect a Google Sheet or database. Do not store customer records in a public sheet without suitable access controls.
-- Fill in business address, phone, GSTIN, product catalogue and verified GST/HSN rates before issuing quotations.
-- This package does not create or publish a Render account/site. Publishing requires signing in to Render and connecting a GitHub repository.
+## Current limitations
+- Saved quotations and the product catalogue are stored in the current browser/device only.
+- PDF export uses the browser's Print > Save as PDF function.
+- The Previous Quotes panel is a placeholder and is not connected to a shared register/database.
+- Confirm business address, phone, GSTIN and GST treatment before issuing real quotations.

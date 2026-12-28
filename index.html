@@ -3,14 +3,14 @@
 <style>
 :root{--navy:#102f45;--teal:#087d78;--ink:#182630;--muted:#667784;--line:#dce5e9;--bg:#f3f7f8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Inter,Arial,sans-serif;color:var(--ink)}
-header{background:var(--navy);color:#fff;padding:25px 22px}header .wrap,main{max-width:1000px;margin:auto}header h1{margin:0;font-size:25px;letter-spacing:.3px}header p{margin:5px 0 0;color:#c9dce5}
+header{background:var(--navy);color:#fff;padding:16px 22px}header .wrap{max-width:1000px;margin:auto;display:flex;align-items:center;gap:16px}header .brand-logo{width:78px;height:78px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}header h1{margin:0;font-size:25px;letter-spacing:.3px}header p{margin:5px 0 0;color:#c9dce5}main{max-width:1000px;margin:auto}
 main{padding:36px 18px}.intro{text-align:center;margin:8px 0 28px}.intro h2{font-size:25px;margin:0 0 8px}.intro p{color:var(--muted);margin:0}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:25px;box-shadow:0 7px 24px #163c5010;min-height:205px;display:flex;flex-direction:column;align-items:flex-start}
 .icon{width:48px;height:48px;border-radius:12px;background:#e8f4f3;color:var(--teal);display:grid;place-items:center;font-size:24px;margin-bottom:16px}.card h3{margin:0 0 6px;font-size:19px}.card p{margin:0;color:var(--muted);flex:1}.card button{margin-top:20px;border:0;border-radius:8px;background:var(--teal);color:white;font-weight:700;padding:11px 16px;cursor:pointer}.card.secondary button{background:#eaf0f3;color:var(--navy)}
 .panel{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:20px}.hidden{display:none!important}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:180px}label{font-size:12px;color:var(--muted);font-weight:700}input,select{padding:10px;border:1px solid #cbd7dd;border-radius:7px;font:inherit}.action{border:0;background:var(--navy);color:#fff;border-radius:7px;padding:10px 15px;cursor:pointer;font-weight:700}.back{background:#eaf0f3;color:var(--navy)}.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:#81909a;font-size:12px;padding:28px}
-@media(max-width:650px){.cards{grid-template-columns:1fr}main{padding-top:24px}}
+@media(max-width:650px){.cards{grid-template-columns:1fr}main{padding-top:24px}header .brand-logo{width:62px;height:62px}header h1{font-size:20px}}
 </style></head><body>
-<header><div class="wrap"><h1>TWINKLE REFRIGERATION</h1><p>Quotation Portal</p></div></header>
+<header><div class="wrap"><img class="brand-logo" src="twinkle-logo.webp" alt="Twinkle Refrigeration logo"><div><h1>TWINKLE REFRIGERATION</h1><p>Quotation Portal</p></div></div></header>
 <main>
 <div class="intro"><h2>Quotation Management</h2><p>Create professional customer quotations and access your quotation register.</p></div>
 <div class="cards">

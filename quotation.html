@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twinkle Refrigeration | Quotation</title>
+<style>
+:root{--navy:#123247;--blue:#087db5;--line:#d9e0e4;--muted:#68747c;--pale:#eaf5fa}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#17232b;font:15px/1.45 Arial,sans-serif}.app{max-width:1120px;margin:26px auto;padding:0 18px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}button{border:0;border-radius:6px;padding:11px 16px;background:var(--navy);color:white;font-weight:700;cursor:pointer}button.alt{background:#e3edf1;color:var(--navy)}button.green{background:#087f78}.sheet{background:#fff;padding:38px 46px;box-shadow:0 3px 18px #17232b12}.brand{display:flex;align-items:center;gap:18px;border-bottom:3px solid var(--blue);padding-bottom:17px}.brand img{width:100px;height:100px;object-fit:contain}.brand h1{font-size:26px;margin:0;color:var(--navy);letter-spacing:.3px}.brand .contact{font-size:12px;color:#45545e;margin-top:7px}.heading{text-align:center;font-size:23px;font-weight:700;letter-spacing:1px;margin:22px 0 18px;color:var(--navy)}.details{display:grid;grid-template-columns:repeat(3,1fr);gap:15px 22px;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:22px}.field label{display:block;font-size:10px;font-weight:700;color:#8a969d;text-transform:uppercase;letter-spacing:.45px;margin-bottom:4px}.field input,.field textarea{width:100%;border:0;border-bottom:1px solid #e5e9eb;padding:5px 0;font:14px Arial;color:#17232b;background:transparent;outline:none}.field textarea{height:42px;resize:vertical}.field input:focus,.field textarea:focus{border-bottom-color:var(--blue)}.items{width:100%;border-collapse:collapse}.items th{background:#eaf5fa;color:#0875a9;text-align:left;text-transform:uppercase;font-size:10px;letter-spacing:.4px;padding:11px 9px;border-top:2px solid #65b8dd;border-bottom:2px solid #65b8dd}.items td{padding:9px;border-bottom:1px solid var(--line);vertical-align:top}.items td input{width:100%;border:0;background:transparent;padding:3px 0;font:13px Arial;color:#17232b;outline:none}.items .desc{min-width:260px}.items .qty{width:70px}.items .rate{width:120px}.items .amount{width:130px;text-align:right;white-space:nowrap}.items td.amount{font-weight:600}.total{display:flex;justify-content:flex-end;align-items:center;gap:30px;border-top:2px solid #b8c7ce;padding:13px 8px;margin-top:0;font-weight:700}.total strong{font-size:22px;color:#101820;min-width:145px;text-align:right}.remove{background:#f8e9e9;color:#9b3434;padding:5px 8px;font-size:11px}.terms{border-top:2px solid #65b8dd;margin-top:30px;padding-top:15px}.terms h3{font-size:11px;color:#0875a9;letter-spacing:.5px;margin:0 0 10px}.terms ol{padding-left:19px;margin:0;font-size:12px;line-height:1.8}.saved{margin-top:16px;background:white;padding:18px;border:1px solid var(--line);display:none}.saved-row{display:flex;justify-content:space-between;gap:12px;padding:9px;border-bottom:1px solid var(--line)}.saved-row button{padding:6px 9px;font-size:11px}.hint{font-size:12px;color:var(--muted);margin:0 0 12px}
+@media(max-width:700px){.sheet{padding:22px 16px}.brand img{width:72px;height:72px}.brand h1{font-size:20px}.details{grid-template-columns:1fr 1fr}.items-wrap{overflow-x:auto}.items{min-width:680px}}
+@page{size:A4;margin:13mm}
+@media print{body{background:white;font-size:11px}.app{max-width:none;margin:0;padding:0}.toolbar,.no-print,.saved{display:none!important}.sheet{padding:0;box-shadow:none}.brand{padding-bottom:10px;gap:13px}.brand img{width:76px;height:76px}.brand h1{font-size:20px}.brand .contact{font-size:10px}.heading{font-size:19px;margin:16px 0 13px}.details{gap:10px 18px;padding-bottom:13px;margin-bottom:16px}.field label{font-size:8px}.field input,.field textarea{font-size:11px;padding:3px 0}.field textarea{height:30px}.items th{font-size:8px;padding:7px 6px}.items td{padding:6px}.items td input{font-size:10px}.items .desc{min-width:0}.total{padding:9px 6px}.total strong{font-size:17px}.terms{margin-top:23px;padding-top:11px}.terms h3{font-size:9px}.terms ol{font-size:10px;line-height:1.65}input,textarea{color:#17232b!important}}
+</style></head>
+<body>
+<div class="app">
+<div class="toolbar no-print"><button class="green" onclick="newQuote()">+ New quotation</button><button onclick="saveQuote()">Save quotation</button><button onclick="window.print()">Download / Print PDF</button><button class="alt" onclick="toggleSaved()">Saved quotations</button></div>
+<p class="hint no-print">Fill in the customer details and quotation items. The PDF will use a clean quotation format with no HSN code or software title.</p>
+<div class="sheet" id="quoteSheet">
+<div class="brand"><img src="twinkle-logo.webp" alt="Twinkle Refrigeration logo"><div><h1>TWINKLE REFRIGERATION</h1><div class="contact">B27, 1001- BDA Flats, Post Office Road, Neelsandra, Bangalore 560047<br>Phone: +91-8884165383 &nbsp; | &nbsp; Email: twinklerefrigeration@gmail.com</div></div></div>
+<div class="heading">QUOTATION</div>
+<div class="details">
+<div class="field"><label>Customer name</label><input id="customer" placeholder="Customer name"></div>
+<div class="field"><label>Contact number</label><input id="custphone" placeholder="Phone number"></div>
+<div class="field"><label>Date</label><input id="qdate" type="date"></div>
+<div class="field"><label>Customer address</label><textarea id="custaddress" placeholder="Customer address"></textarea></div>
+<div class="field"><label>Quotation number</label><input id="qno" placeholder="TR/2026-27/001"></div>
+<div class="field"><label>Valid until</label><input id="valid" type="date"></div>
+</div>
+<div class="items-wrap"><table class="items"><thead><tr><th style="width:5%">SR</th><th>PARTICULARS</th><th style="width:16%">UNIT RATE (₹)</th><th style="width:10%">QTY</th><th style="width:17%;text-align:right">AMOUNT (₹)</th><th class="no-print" style="width:7%"></th></tr></thead><tbody id="items"></tbody></table></div>
+<div class="no-print" style="margin-top:12px"><button class="alt" onclick="addItem()">+ Add item</button></div>
+<div class="total"><span>TOTAL</span><strong id="grandTotal">₹ 0.00</strong></div>
+<div class="terms"><h3>TERMS &amp; CONDITIONS</h3><ol><li>Prices are valid for 15 days from the quote date.</li><li>50% advance payment upon order confirmation.</li><li>Goods once sold will not be taken back.</li></ol></div>
+</div>
+<div class="saved no-print" id="saved"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);let rows=[];const money=n=>'₹ '+(Number(n)||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function dateString(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function init(){let d=new Date();$('qdate').value=dateString(d);let v=new Date(d);v.setDate(v.getDate()+15);$('valid').value=dateString(v);$('qno').value='TR/'+String(d.getFullYear())+'-'+String(d.getFullYear()+1).slice(-2)+'/001';rows=[{desc:'',rate:0,qty:1}];render()}
+function addItem(){rows.push({desc:'',rate:0,qty:1});render()}
+function update(i,k,v){rows[i][k]=k==='desc'?v:Number(v);render(false)}
+function removeItem(i){rows.splice(i,1);render()}
+function render(rebuild=true){if(rebuild)$('items').innerHTML='';if(rebuild){rows.forEach((r,i)=>{let tr=document.createElement('tr');tr.innerHTML=`<td>${i+1}</td><td><input class="desc" aria-label="Particulars" placeholder="Item description" value="${esc(r.desc)}" oninput="update(${i},'desc',this.value)"></td><td><input type="number" min="0" step="0.01" value="${r.rate}" oninput="update(${i},'rate',this.value)"></td><td><input type="number" min="0" step="0.01" value="${r.qty}" oninput="update(${i},'qty',this.value)"></td><td class="amount">${money(r.rate*r.qty)}</td><td class="no-print"><button class="remove" onclick="removeItem(${i})">Remove</button></td>`;$('items').appendChild(tr)})}else{[...$('items').rows].forEach((tr,i)=>{tr.cells[4].textContent=money(rows[i].rate*rows[i].qty)})}let total=rows.reduce((s,r)=>s+r.rate*r.qty,0);$('grandTotal').textContent=money(total)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function data(){return {customer:$('customer').value,custphone:$('custphone').value,custaddress:$('custaddress').value,qdate:$('qdate').value,qno:$('qno').value,valid:$('valid').value,rows}}
+function saveQuote(){let a=JSON.parse(localStorage.getItem('twinkleQuotes')||'[]');let d=data();if(!d.customer.trim()){alert('Enter customer name before saving.');return}let idx=a.findIndex(x=>x.qno===d.qno);if(idx>=0)a[idx]=d;else a.unshift(d);localStorage.setItem('twinkleQuotes',JSON.stringify(a));alert('Quotation saved in this browser.');showSaved()}
+function showSaved(){let a=JSON.parse(localStorage.getItem('twinkleQuotes')||'[]');$('saved').style.display='block';$('saved').innerHTML='<h3>Saved quotations</h3>'+(a.length?a.map((x,i)=>`<div class="saved-row"><span><b>${esc(x.qno||'No number')}</b> · ${esc(x.customer||'Customer')} · ${x.qdate||''}</span><span><button onclick="loadQuote(${i})">Open</button> <button class="remove" onclick="deleteQuote(${i})">Delete</button></span></div>`).join(''):'<p>No saved quotations yet.</p>')}
+function toggleSaved(){if($('saved').style.display==='block')$('saved').style.display='none';else showSaved()}
+function loadQuote(i){let x=JSON.parse(localStorage.getItem('twinkleQuotes')||'[]')[i];['customer','custphone','custaddress','qdate','qno','valid'].forEach(k=>$(k).value=x[k]||'');rows=x.rows||[];render();$('saved').style.display='none';window.scrollTo({top:0,behavior:'smooth'})}
+function deleteQuote(i){let a=JSON.parse(localStorage.getItem('twinkleQuotes')||'[]');a.splice(i,1);localStorage.setItem('twinkleQuotes',JSON.stringify(a));showSaved()}
+function newQuote(){if(!confirm('Start a new quotation? Unsaved changes will be cleared.'))return;['customer','custphone','custaddress'].forEach(k=>$(k).value='');init();$('saved').style.display='none'}
+init();
+</script></body></html>
